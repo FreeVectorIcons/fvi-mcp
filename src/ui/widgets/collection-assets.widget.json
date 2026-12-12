@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "name": "collection-assets",
+  "description": "The assets in a design collection, shown as tiles for list_collection_assets.",
+  "dataContract": {
+    "type": "object",
+    "required": ["title", "summary", "assets"],
+    "properties": {
+      "title": { "type": "string" },
+      "summary": { "type": "string" },
+      "assets": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["title", "kind"],
+          "properties": {
+            "title": { "type": "string" },
+            "kind": { "type": "string", "enum": ["svg", "image", "pdf", "markdown", "spreadsheet", "code", "other"] },
+            "meta": { "type": "string" },
+            "svg": { "type": "string" },
+            "iconStyle": { "type": "string", "enum": ["outline", "filled", "original"] }
+          }
+        }
+      }
+    }
+  },
+  "root": {
+    "definition": "Stack",
+    "attributes": { "gap": "lg" },
+    "children": [
+      {
+        "definition": "Stack",
+        "attributes": { "gap": "sm" },
+        "children": [
+          { "definition": "Heading", "attributes": { "text": "{!$attrs.title}", "level": 2 } },
+          { "definition": "Text", "attributes": { "text": "{!$attrs.summary}", "tone": "muted" } }
+        ]
+      },
+      {
+        "definition": "Grid",
+        "attributes": { "columns": 3 },
+        "children": [
+          {
+            "definition": "GalleryTile",
+            "meta": { "forEach": "{!$attrs.assets}", "forItem": "asset" },
+            "attributes": { "title": "{!asset.title}", "kind": "{!asset.kind}", "meta": "{!asset.meta}", "svg": "{!asset.svg}", "iconStyle": "{!asset.iconStyle}" }
+          }
+        ]
+      }
+    ]
+  },
+  "mockData": {
+    "title": "Collection assets",
+    "summary": "4 assets in this collection",
+    "assets": [
+      { "title": "Tide mark", "kind": "svg", "meta": "Icons · SVG", "iconStyle": "outline", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 14c2.5-3 5-3 7.5 0s5 3 7.5 0 3-2 5-1\"/><path d=\"M2 19c2.5-3 5-3 7.5 0s5 3 7.5 0 3-2 5-1\"/><circle cx=\"12\" cy=\"7\" r=\"3\"/></svg>" },
+      { "title": "Lantern", "kind": "svg", "meta": "Icons · SVG", "iconStyle": "outline", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z\"/></svg>" },
+      { "title": "DESIGN.md", "kind": "markdown", "meta": "Brand · design rules" },
+      { "title": "Brand brief", "kind": "pdf", "meta": "Brand · PDF" }
+    ]
+  }
+}

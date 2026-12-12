@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "name": "community-packs",
+  "description": "The public community icon packs, shown as tiles for list_community_packs.",
+  "dataContract": {
+    "type": "object",
+    "required": ["title", "summary", "packs"],
+    "properties": {
+      "title": { "type": "string" },
+      "summary": { "type": "string" },
+      "packs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["title"],
+          "properties": {
+            "title": { "type": "string" },
+            "meta": { "type": "string" },
+            "svgs": { "type": "array", "items": { "type": "string" } },
+            "iconStyle": { "type": "string", "enum": ["outline", "filled"] }
+          }
+        }
+      }
+    }
+  },
+  "root": {
+    "definition": "Stack",
+    "attributes": { "gap": "lg" },
+    "children": [
+      {
+        "definition": "Stack",
+        "attributes": { "gap": "sm" },
+        "children": [
+          { "definition": "Heading", "attributes": { "text": "{!$attrs.title}", "level": 2 } },
+          { "definition": "Text", "attributes": { "text": "{!$attrs.summary}", "tone": "muted" } }
+        ]
+      },
+      {
+        "definition": "Grid",
+        "attributes": { "columns": 2 },
+        "children": [
+          {
+            "definition": "GalleryTile",
+            "meta": { "forEach": "{!$attrs.packs}", "forItem": "pack" },
+            "attributes": { "title": "{!pack.title}", "kind": "svg", "meta": "{!pack.meta}", "svgs": "{!pack.svgs}", "iconStyle": "{!pack.iconStyle}" }
+          }
+        ]
+      }
+    ]
+  },
+  "mockData": {
+    "title": "Community packs",
+    "summary": "2 packs in the public catalog",
+    "packs": [
+      { "title": "Empowering fitness", "meta": "148 icons", "iconStyle": "outline", "svgs": ["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 14c2.5-3 5-3 7.5 0s5 3 7.5 0 3-2 5-1\"/><path d=\"M2 19c2.5-3 5-3 7.5 0s5 3 7.5 0 3-2 5-1\"/><circle cx=\"12\" cy=\"7\" r=\"3\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 14c2.5-3 5-3 7.5 0s5 3 7.5 0 3-2 5-1\"/><path d=\"M2 19c2.5-3 5-3 7.5 0s5 3 7.5 0 3-2 5-1\"/><circle cx=\"12\" cy=\"7\" r=\"3\"/></svg>"] },
+      { "title": "Material design icons", "meta": "8,218 icons" }
+    ]
+  }
+}

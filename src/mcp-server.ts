@@ -15,6 +15,8 @@ import {
   type ToolHost,
 } from "./tools/index.js";
 import { MCP_SERVER_INSTRUCTIONS } from "./server-info.js";
+import { UI_TOOL_BINDINGS } from "./ui/bindings.js";
+import { registerUiResources } from "./ui/register.js";
 
 const tokenProblem = classifyFviToken(config.token, config.skipTokenCheck);
 if (tokenProblem) {
@@ -105,7 +107,9 @@ logger.info("server.start", {
   hasCollectionIdEnv: Boolean(config.collectionId),
 });
 
-const tools = registerTools(server, host, TOOL_DEFINITIONS, { includeWrites: !config.readOnly });
+registerUiResources(server);
+
+const tools = registerTools(server, host, TOOL_DEFINITIONS, { includeWrites: !config.readOnly, ui: UI_TOOL_BINDINGS });
 
 if (config.readOnly) {
   logger.info("server.read_only", {

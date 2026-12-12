@@ -72,7 +72,25 @@ export const DELETE_ANNOTATIONS: ToolAnnotations = {
   openWorldHint: false,
 };
 
-export type ToolResult = { content: Array<{ type: "text"; text: string }> };
+export type ToolResult = {
+  content: Array<{ type: "text"; text: string }>;
+  /** Data for an MCP App view. Only set on tools that have a UI binding. */
+  structuredContent?: Record<string, unknown>;
+};
+
+/**
+ * Attaches an MCP App view to a tool (`_meta.ui.resourceUri`). `toStructured` turns the tool's JSON payload
+ * into the view's data contract. It runs on the local stdio server and on the hosted endpoint.
+ */
+export type ToolUiBinding = {
+  resourceUri: string;
+  toStructured: (payload: unknown) => Record<string, unknown>;
+  /**
+   * Optional second step that adds bounded, cleaned previews to the view data (see `ui/preview.ts`). It may
+   * read through the tool host. A failure or a timeout leaves `structured` as it was.
+   */
+  enrich?: (structured: Record<string, unknown>, payload: unknown, host: ToolHost) => Promise<Record<string, unknown>>;
+};
 
 export interface ToolDefinition<Shape extends z.ZodRawShape = z.ZodRawShape> {
   name: string;

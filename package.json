@@ -1,7 +1,7 @@
 {
   "name": "@freevectoricons/mcp",
   "mcpName": "io.github.FreeVectorIcons/fvi-mcp",
-  "version": "0.3.0-beta.4",
+  "version": "0.3.0-beta.5",
   "description": "Beta MCP server for FreeVectorIcons design collections",
   "author": "Hemanta Sapkota <hemanta@freevectoricons.com>",
   "license": "MIT",
@@ -30,11 +30,13 @@
   ],
   "scripts": {
     "build": "node ./build.mjs",
+    "ui": "node ./scripts/generate-ui.mjs",
+    "ui:check": "node ./scripts/generate-ui.mjs --check",
     "prepublishOnly": "node ./build.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "smoke": "node ./scripts/smoke.mjs",
     "contract": "node ./scripts/contract.mjs",
-    "test": "node ./scripts/run-tests.mjs",
+    "test": "node ./scripts/generate-ui.mjs --check && node ./scripts/run-tests.mjs",
     "hosts": "node ./scripts/generate-host-files.mjs",
     "hosts:check": "node ./scripts/generate-host-files.mjs --check",
     "pack-check": "node ./scripts/pack-check.mjs",
