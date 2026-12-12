@@ -6,6 +6,7 @@ import {
   validateUploadSize,
   validateWriteContent,
 } from "../validation.js";
+import { summariseCollectionContext } from "./context-summary.js";
 import {
   ADDITIVE_WRITE_ANNOTATIONS,
   COMMUNITY_READ_ANNOTATIONS,
@@ -106,9 +107,10 @@ export const TOOL_DEFINITIONS: readonly ToolDefinition[] = [
     scope: "read",
     title: "Get Design Collection Context",
     annotations: READ_ANNOTATIONS,
-    description: "Return metadata-first context for the configured FreeVectorIcons design collection. Adapts instructions for brand vs records (collectionPurpose) and exposes transcription status on documents.",
+    description: "Return metadata-first context for the configured FreeVectorIcons design collection: strategy brief, DESIGN.md, brand documents and an asset count. Adapts instructions for brand vs records (collectionPurpose) and exposes transcription status on documents. It does not list every asset: to show or browse the assets, call list_collection_assets.",
     inputSchema: {},
-    handler: async ({ api }) => asTextContent(await api.get(await api.collectionPath("/context"), "get_collection_context") as JsonValue),
+    handler: async ({ api }) =>
+      asTextContent(summariseCollectionContext(await api.get(await api.collectionPath("/context"), "get_collection_context")) as JsonValue),
   }),
 
   defineTool({
@@ -116,7 +118,7 @@ export const TOOL_DEFINITIONS: readonly ToolDefinition[] = [
     scope: "read",
     title: "List Design Collection Assets",
     annotations: READ_ANNOTATIONS,
-    description: "List metadata for assets in the configured design collection.",
+    description: "Show the user an interactive browser of the assets in the configured design collection: a grid of tiles with previews. Use this tool whenever the user wants to see, browse, list or pick assets, even if earlier results already mention them, because this is how the assets are shown to the user. Also returns asset metadata (name, kind, category, asset id) for follow-up calls.",
     inputSchema: {},
     handler: async ({ api }) => asTextContent(await api.get(await api.collectionPath("/assets"), "list_collection_assets") as JsonValue),
   }),
@@ -201,7 +203,7 @@ export const TOOL_DEFINITIONS: readonly ToolDefinition[] = [
     scope: "read",
     title: "List Community Packs",
     annotations: COMMUNITY_READ_ANNOTATIONS,
-    description: "List the public community icon packs with license, icon count, and the agentGuide pointer (AGENTS.md and manifest.json URLs) for each pack.",
+    description: "Show the user an interactive browser of the public community icon packs: tiles with sample icons. Use this tool whenever the user wants to see, browse or pick an icon pack or icon set, even if earlier results already mention packs. Also returns each pack's license, icon count, and the agentGuide pointer (AGENTS.md and manifest.json URLs).",
     inputSchema: {},
     handler: async ({ api }) => asTextContent(await api.get("/packs/catalog", "list_community_packs") as JsonValue),
   }),

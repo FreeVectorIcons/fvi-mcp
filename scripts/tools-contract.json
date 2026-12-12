@@ -3,13 +3,14 @@
     {
       "name": "get_collection_context",
       "title": "Get Design Collection Context",
-      "description": "Return metadata-first context for the configured FreeVectorIcons design collection. Adapts instructions for brand vs records (collectionPurpose) and exposes transcription status on documents.",
+      "description": "Return metadata-first context for the configured FreeVectorIcons design collection: strategy brief, DESIGN.md, brand documents and an asset count. Adapts instructions for brand vs records (collectionPurpose) and exposes transcription status on documents. It does not list every asset: to show or browse the assets, call list_collection_assets.",
       "inputSchema": {
         "type": "object",
         "properties": {},
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get Design Collection Context",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -22,13 +23,14 @@
     {
       "name": "list_collection_assets",
       "title": "List Design Collection Assets",
-      "description": "List metadata for assets in the configured design collection.",
+      "description": "Show the user an interactive browser of the assets in the configured design collection: a grid of tiles with previews. Use this tool whenever the user wants to see, browse, list or pick assets, even if earlier results already mention them, because this is how the assets are shown to the user. Also returns asset metadata (name, kind, category, asset id) for follow-up calls.",
       "inputSchema": {
         "type": "object",
         "properties": {},
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "List Design Collection Assets",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -36,6 +38,11 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://freevectoricons/widgets/collection-assets"
+        }
       }
     },
     {
@@ -57,6 +64,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Search Design Collection Assets",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -85,6 +93,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get Design Asset",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -113,6 +122,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get Design Asset Download URL",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -141,6 +151,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get Design Asset Content",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -153,13 +164,14 @@
     {
       "name": "list_community_packs",
       "title": "List Community Packs",
-      "description": "List the public community icon packs with license, icon count, and the agentGuide pointer (AGENTS.md and manifest.json URLs) for each pack.",
+      "description": "Show the user an interactive browser of the public community icon packs: tiles with sample icons. Use this tool whenever the user wants to see, browse or pick an icon pack or icon set, even if earlier results already mention packs. Also returns each pack's license, icon count, and the agentGuide pointer (AGENTS.md and manifest.json URLs).",
       "inputSchema": {
         "type": "object",
         "properties": {},
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "List Community Packs",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -167,6 +179,11 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://freevectoricons/widgets/community-packs"
+        }
       }
     },
     {
@@ -188,6 +205,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get Community Pack Guide",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -224,6 +242,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get Design Asset Spreadsheet Preview",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -306,6 +325,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Create Design Asset Upload",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -401,6 +421,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Park Design Asset",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -500,6 +521,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Create Design Asset Version",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -535,6 +557,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Update Design Collection Strategy Brief",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
@@ -563,6 +586,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Promote Design Asset To Strategy Brief",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
@@ -642,6 +666,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Update Design Asset Transcription Status",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
@@ -757,6 +782,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Update Design Asset",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
@@ -785,6 +811,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Delete Design Collection Asset (Soft Unlink)",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": false,
@@ -813,6 +840,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Probe Design Asset Text Layer",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -844,6 +872,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Set Collection DESIGN.md",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
@@ -877,6 +906,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Update Design Collection Purpose",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
@@ -939,6 +969,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Create Design Asset Version Upload",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -966,6 +997,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Complete Design Asset Upload",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -994,6 +1026,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Refresh Design Asset Upload",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -1030,6 +1063,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Revert Design Asset To Version",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
@@ -1062,6 +1096,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get Design Asset Download URLs",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1089,6 +1124,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "List Design Asset Versions",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1103,13 +1139,14 @@
     {
       "name": "get_collection_context",
       "title": "Get Design Collection Context",
-      "description": "Return metadata-first context for the configured FreeVectorIcons design collection. Adapts instructions for brand vs records (collectionPurpose) and exposes transcription status on documents.",
+      "description": "Return metadata-first context for the configured FreeVectorIcons design collection: strategy brief, DESIGN.md, brand documents and an asset count. Adapts instructions for brand vs records (collectionPurpose) and exposes transcription status on documents. It does not list every asset: to show or browse the assets, call list_collection_assets.",
       "inputSchema": {
         "type": "object",
         "properties": {},
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get Design Collection Context",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1122,13 +1159,14 @@
     {
       "name": "list_collection_assets",
       "title": "List Design Collection Assets",
-      "description": "List metadata for assets in the configured design collection.",
+      "description": "Show the user an interactive browser of the assets in the configured design collection: a grid of tiles with previews. Use this tool whenever the user wants to see, browse, list or pick assets, even if earlier results already mention them, because this is how the assets are shown to the user. Also returns asset metadata (name, kind, category, asset id) for follow-up calls.",
       "inputSchema": {
         "type": "object",
         "properties": {},
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "List Design Collection Assets",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1136,6 +1174,11 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://freevectoricons/widgets/collection-assets"
+        }
       }
     },
     {
@@ -1157,6 +1200,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Search Design Collection Assets",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1185,6 +1229,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get Design Asset",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1213,6 +1258,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get Design Asset Download URL",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1241,6 +1287,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get Design Asset Content",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1253,13 +1300,14 @@
     {
       "name": "list_community_packs",
       "title": "List Community Packs",
-      "description": "List the public community icon packs with license, icon count, and the agentGuide pointer (AGENTS.md and manifest.json URLs) for each pack.",
+      "description": "Show the user an interactive browser of the public community icon packs: tiles with sample icons. Use this tool whenever the user wants to see, browse or pick an icon pack or icon set, even if earlier results already mention packs. Also returns each pack's license, icon count, and the agentGuide pointer (AGENTS.md and manifest.json URLs).",
       "inputSchema": {
         "type": "object",
         "properties": {},
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "List Community Packs",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1267,6 +1315,11 @@
       },
       "execution": {
         "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://freevectoricons/widgets/community-packs"
+        }
       }
     },
     {
@@ -1288,6 +1341,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get Community Pack Guide",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1324,6 +1378,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get Design Asset Spreadsheet Preview",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1356,6 +1411,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get Design Asset Download URLs",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1383,6 +1439,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "List Design Asset Versions",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,

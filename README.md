@@ -1,5 +1,7 @@
 # @freevectoricons/mcp
 
+[![CI](https://github.com/FreeVectorIcons/fvi-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/FreeVectorIcons/fvi-mcp/actions/workflows/ci.yml) [![Socket Badge](https://socket.dev/api/badge/npm/package/@freevectoricons/mcp)](https://socket.dev/npm/package/@freevectoricons/mcp)
+
 > **Beta.** This package is under active development. Tool schemas, configuration options, and error behavior may change before v1.0.0. [Report issues](https://github.com/FreeVectorIcons/fvi-mcp/issues) or review the [product docs](https://freevectoricons.com/mcp) before production use.
 
 Model Context Protocol (MCP) server for [FreeVectorIcons](https://freevectoricons.com) design collections.
@@ -144,8 +146,8 @@ Records tools (`get_asset_spreadsheet_preview`, `set_collection_strategy_brief`,
 
 | Tool | Description |
 |------|-------------|
-| `get_collection_context` | Collection metadata, strategy brief, asset summary |
-| `list_collection_assets` | All assets (metadata only) |
+| `get_collection_context` | Collection metadata, strategy brief, brand documents, asset count and summary (not the full asset list) |
+| `list_collection_assets` | All assets (metadata only). On hosts that support MCP Apps it also opens an interactive browser with previews |
 | `search_collection_assets` | Search by name, tag, category, or style |
 | `get_asset` | One asset by ID |
 | `get_asset_content` | Inline UTF-8 for catalog SVGs, uploaded SVGs, Markdown |
