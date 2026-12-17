@@ -138,6 +138,15 @@ Restarting MCP servers alone does **not** rebind a shared stdio connector that s
 3. Smoke `get_collection_context` and confirm `collection.id` / `name`.
 4. Use a second named server entry when two collections must stay connected in parallel.
 
+### Collection guards (0.3.0-beta.6)
+
+Every write tool accepts two optional arguments. Successful writes also return `collection: { id, name, visibility }`, so you can see where the write went.
+
+- `expectedCollectionId`: pass `collection.id` from `get_collection_context`. If the token is bound to a different collection, the call fails with `COLLECTION_MISMATCH` and nothing is written. Hosts that can set headers may send `X-FVI-Expected-Collection` once per connection instead (hosted endpoint).
+- `confirmPublicCollection`: writes to the showcase collection or a public collection fail with `PUBLIC_COLLECTION_CONFIRM_REQUIRED` unless this is `true`. Only set it after the user confirms that the file belongs there. Dry runs need no confirmation.
+
+Items an assistant adds to the showcase or a public collection wait in the owner's **Pending review** list and are not shown publicly until the owner publishes them. Calling these tools without the new arguments works as before, except for writes to showcase and public collections.
+
 ## Tools
 
 Records tools (`get_asset_spreadsheet_preview`, `set_collection_strategy_brief`, `promote_asset_to_strategy_brief`, `set_asset_transcription_status`, `delete_collection_asset`, `probe_asset_text_layer`) are listed only when the API has those features enabled. Write tools are also hidden when `FVI_READ_ONLY=true` or the token lacks write scope.

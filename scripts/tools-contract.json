@@ -3,7 +3,7 @@
     {
       "name": "get_collection_context",
       "title": "Get Design Collection Context",
-      "description": "Return metadata-first context for the configured FreeVectorIcons design collection: strategy brief, DESIGN.md, brand documents and an asset count. Adapts instructions for brand vs records (collectionPurpose) and exposes transcription status on documents. It does not list every asset: to show or browse the assets, call list_collection_assets.",
+      "description": "Return metadata-first context for the configured FreeVectorIcons design collection: strategy brief, DESIGN.md, brand documents and an asset count. Adapts instructions for brand vs records (collectionPurpose) and exposes transcription status on documents. It does not list every asset: to show or browse the assets, call list_collection_assets. The result names the collection this connection is bound to (collection.id, collection.name, collection.visibility): call this before any write, confirm the name with the user's intent, and pass collection.id to write tools as expectedCollectionId.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -255,7 +255,7 @@
     {
       "name": "create_asset_upload",
       "title": "Create Design Asset Upload",
-      "description": "Create a collection asset record and an upload URL, for files too large to send inline. PUT the original file bytes to upload.url from any HTTP client, sending only upload.headers. The URL is valid for 15 minutes; refresh_asset_upload returns a new one. Design files must be uploaded as-is, without recompressing, downscaling, or re-exporting to fit a size limit. The response includes a versionId to use as uploadId when completing the upload with complete_asset_upload.",
+      "description": "Create a collection asset record and an upload URL, for files too large to send inline. PUT the original file bytes to upload.url from any HTTP client, sending only upload.headers. The URL is valid for 15 minutes; refresh_asset_upload returns a new one. Design files must be uploaded as-is, without recompressing, downscaling, or re-exporting to fit a size limit. The response includes a versionId to use as uploadId when completing the upload with complete_asset_upload. Before writing, call get_collection_context and confirm collection.name is the collection the user means; pass its id as expectedCollectionId. The result names the collection written to (collection.name): if it is not the expected one, stop and tell the user.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -315,6 +315,16 @@
               "type": "string"
             },
             "additionalProperties": {}
+          },
+          "expectedCollectionId": {
+            "description": "Id of the collection you mean to write to, from get_collection_context (collection.id). If this connection is bound to a different collection the call fails with COLLECTION_MISMATCH and nothing is written.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmPublicCollection": {
+            "description": "Set true only after the user confirms this file belongs in a showcase or public collection, where it may be shown publicly. Without it such writes fail with PUBLIC_COLLECTION_CONFIRM_REQUIRED.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -338,7 +348,7 @@
     {
       "name": "park_asset",
       "title": "Park Design Asset",
-      "description": "Upload inline text or base64 content directly into the configured FVI collection for DRL handoff.",
+      "description": "Upload inline text or base64 content directly into the configured FVI collection for DRL handoff. Before writing, call get_collection_context and confirm collection.name is the collection the user means; pass its id as expectedCollectionId. The result names the collection written to (collection.name): if it is not the expected one, stop and tell the user.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -412,6 +422,16 @@
               "type": "string"
             },
             "additionalProperties": {}
+          },
+          "expectedCollectionId": {
+            "description": "Id of the collection you mean to write to, from get_collection_context (collection.id). If this connection is bound to a different collection the call fails with COLLECTION_MISMATCH and nothing is written.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmPublicCollection": {
+            "description": "Set true only after the user confirms this file belongs in a showcase or public collection, where it may be shown publicly. Without it such writes fail with PUBLIC_COLLECTION_CONFIRM_REQUIRED.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -434,7 +454,7 @@
     {
       "name": "create_asset_version",
       "title": "Create Design Asset Version",
-      "description": "Upload inline text or base64 content as a new version of an existing uploaded design asset.",
+      "description": "Upload inline text or base64 content as a new version of an existing uploaded design asset. Before writing, call get_collection_context and confirm collection.name is the collection the user means; pass its id as expectedCollectionId. The result names the collection written to (collection.name): if it is not the expected one, stop and tell the user.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -512,6 +532,16 @@
               "type": "string"
             },
             "additionalProperties": {}
+          },
+          "expectedCollectionId": {
+            "description": "Id of the collection you mean to write to, from get_collection_context (collection.id). If this connection is bound to a different collection the call fails with COLLECTION_MISMATCH and nothing is written.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmPublicCollection": {
+            "description": "Set true only after the user confirms this file belongs in a showcase or public collection, where it may be shown publicly. Without it such writes fail with PUBLIC_COLLECTION_CONFIRM_REQUIRED.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -534,7 +564,7 @@
     {
       "name": "set_collection_strategy_brief",
       "title": "Update Design Collection Strategy Brief",
-      "description": "Replace collection.metadata.strategyBrief (the native Design Brief → Strategy Brief tab / MCP strategy.brief). Parked STRATEGY_BRIEF.md does NOT fill the native tab unless promoted. Mutates collection metadata and appends a revision.",
+      "description": "Replace collection.metadata.strategyBrief (the native Design Brief → Strategy Brief tab / MCP strategy.brief). Parked STRATEGY_BRIEF.md does NOT fill the native tab unless promoted. Mutates collection metadata and appends a revision. Before writing, call get_collection_context and confirm collection.name is the collection the user means; pass its id as expectedCollectionId. The result names the collection written to (collection.name): if it is not the expected one, stop and tell the user.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -549,6 +579,16 @@
             "enum": [
               "replace"
             ]
+          },
+          "expectedCollectionId": {
+            "description": "Id of the collection you mean to write to, from get_collection_context (collection.id). If this connection is bound to a different collection the call fails with COLLECTION_MISMATCH and nothing is written.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmPublicCollection": {
+            "description": "Set true only after the user confirms this file belongs in a showcase or public collection, where it may be shown publicly. Without it such writes fail with PUBLIC_COLLECTION_CONFIRM_REQUIRED.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -570,7 +610,7 @@
     {
       "name": "promote_asset_to_strategy_brief",
       "title": "Promote Design Asset To Strategy Brief",
-      "description": "Copy an inline Markdown asset into collection.metadata.strategyBrief. Parked STRATEGY_BRIEF.md does NOT fill the native Strategy Brief tab unless promoted with this tool. Does not delete the source asset.",
+      "description": "Copy an inline Markdown asset into collection.metadata.strategyBrief. Parked STRATEGY_BRIEF.md does NOT fill the native Strategy Brief tab unless promoted with this tool. Does not delete the source asset. Before writing, call get_collection_context and confirm collection.name is the collection the user means; pass its id as expectedCollectionId. The result names the collection written to (collection.name): if it is not the expected one, stop and tell the user.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -578,6 +618,16 @@
             "type": "string",
             "minLength": 1,
             "description": "Markdown asset id or collection item id to promote."
+          },
+          "expectedCollectionId": {
+            "description": "Id of the collection you mean to write to, from get_collection_context (collection.id). If this connection is bound to a different collection the call fails with COLLECTION_MISMATCH and nothing is written.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmPublicCollection": {
+            "description": "Set true only after the user confirms this file belongs in a showcase or public collection, where it may be shown publicly. Without it such writes fail with PUBLIC_COLLECTION_CONFIRM_REQUIRED.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -599,7 +649,7 @@
     {
       "name": "set_asset_transcription_status",
       "title": "Update Design Asset Transcription Status",
-      "description": "Update textLayer and/or transcription status metadata on a PDF (or other doc) asset. Park Markdown transcriptions as sibling assets and link via transcription.transcriptionAssetId. Does not run OCR.",
+      "description": "Update textLayer and/or transcription status metadata on a PDF (or other doc) asset. Park Markdown transcriptions as sibling assets and link via transcription.transcriptionAssetId. Does not run OCR. Before writing, call get_collection_context and confirm collection.name is the collection the user means; pass its id as expectedCollectionId. The result names the collection written to (collection.name): if it is not the expected one, stop and tell the user.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -658,6 +708,16 @@
                 ]
               }
             }
+          },
+          "expectedCollectionId": {
+            "description": "Id of the collection you mean to write to, from get_collection_context (collection.id). If this connection is bound to a different collection the call fails with COLLECTION_MISMATCH and nothing is written.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmPublicCollection": {
+            "description": "Set true only after the user confirms this file belongs in a showcase or public collection, where it may be shown publicly. Without it such writes fail with PUBLIC_COLLECTION_CONFIRM_REQUIRED.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -679,7 +739,7 @@
     {
       "name": "update_asset",
       "title": "Update Design Asset",
-      "description": "Metadata-only PATCH for an uploaded collection asset: name, tags, documentType, drlProjectId, drlAssetType. Does not replace file bytes — use create_asset_version for content changes.",
+      "description": "Metadata-only PATCH for an uploaded collection asset: name, tags, documentType, drlProjectId, drlAssetType. Does not replace file bytes — use create_asset_version for content changes. Before writing, call get_collection_context and confirm collection.name is the collection the user means; pass its id as expectedCollectionId. The result names the collection written to (collection.name): if it is not the expected one, stop and tell the user.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -774,6 +834,16 @@
               "string",
               "null"
             ]
+          },
+          "expectedCollectionId": {
+            "description": "Id of the collection you mean to write to, from get_collection_context (collection.id). If this connection is bound to a different collection the call fails with COLLECTION_MISMATCH and nothing is written.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmPublicCollection": {
+            "description": "Set true only after the user confirms this file belongs in a showcase or public collection, where it may be shown publicly. Without it such writes fail with PUBLIC_COLLECTION_CONFIRM_REQUIRED.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -795,7 +865,7 @@
     {
       "name": "delete_collection_asset",
       "title": "Delete Design Collection Asset (Soft Unlink)",
-      "description": "Soft-unlink a collection item only (same as session DELETE …/items/:itemId). Removes the item from the collection and clears assets.collection_id — does NOT hard-delete storage bytes. Prefer this over discard when decluttering a collection.",
+      "description": "Soft-unlink a collection item only (same as session DELETE …/items/:itemId). Removes the item from the collection and clears assets.collection_id — does NOT hard-delete storage bytes. Prefer this over discard when decluttering a collection. Before writing, call get_collection_context and confirm collection.name is the collection the user means; pass its id as expectedCollectionId. The result names the collection written to (collection.name): if it is not the expected one, stop and tell the user.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -803,6 +873,16 @@
             "type": "string",
             "minLength": 1,
             "description": "Collection item id or uploaded asset id to unlink from the collection."
+          },
+          "expectedCollectionId": {
+            "description": "Id of the collection you mean to write to, from get_collection_context (collection.id). If this connection is bound to a different collection the call fails with COLLECTION_MISMATCH and nothing is written.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmPublicCollection": {
+            "description": "Set true only after the user confirms this file belongs in a showcase or public collection, where it may be shown publicly. Without it such writes fail with PUBLIC_COLLECTION_CONFIRM_REQUIRED.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -824,7 +904,7 @@
     {
       "name": "probe_asset_text_layer",
       "title": "Probe Design Asset Text Layer",
-      "description": "Best-effort PDF embedded text-layer probe. Updates textLayer / transcription metadata when FVI_PDF_TEXT_LAYER_PROBE is enabled on the API. Handwritten/scanned quality is NOT guaranteed; failures set transcription.status=failed without deleting the asset. No paid OCR API key required.",
+      "description": "Best-effort PDF embedded text-layer probe. Updates textLayer / transcription metadata when FVI_PDF_TEXT_LAYER_PROBE is enabled on the API. Handwritten/scanned quality is NOT guaranteed; failures set transcription.status=failed without deleting the asset. No paid OCR API key required. Before writing, call get_collection_context and confirm collection.name is the collection the user means; pass its id as expectedCollectionId. The result names the collection written to (collection.name): if it is not the expected one, stop and tell the user.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -832,6 +912,16 @@
             "type": "string",
             "minLength": 1,
             "description": "PDF asset id or collection item id."
+          },
+          "expectedCollectionId": {
+            "description": "Id of the collection you mean to write to, from get_collection_context (collection.id). If this connection is bound to a different collection the call fails with COLLECTION_MISMATCH and nothing is written.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmPublicCollection": {
+            "description": "Set true only after the user confirms this file belongs in a showcase or public collection, where it may be shown publicly. Without it such writes fail with PUBLIC_COLLECTION_CONFIRM_REQUIRED.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -853,7 +943,7 @@
     {
       "name": "set_collection_design_md",
       "title": "Set Collection DESIGN.md",
-      "description": "Pin the collection's canonical DESIGN.md from inline Markdown or an existing Markdown asset. Lint does not block the save.",
+      "description": "Pin the collection's canonical DESIGN.md from inline Markdown or an existing Markdown asset. Lint does not block the save. Before writing, call get_collection_context and confirm collection.name is the collection the user means; pass its id as expectedCollectionId. The result names the collection written to (collection.name): if it is not the expected one, stop and tell the user.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -866,6 +956,16 @@
             "type": "string"
           },
           "dryRun": {
+            "type": "boolean"
+          },
+          "expectedCollectionId": {
+            "description": "Id of the collection you mean to write to, from get_collection_context (collection.id). If this connection is bound to a different collection the call fails with COLLECTION_MISMATCH and nothing is written.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmPublicCollection": {
+            "description": "Set true only after the user confirms this file belongs in a showcase or public collection, where it may be shown publicly. Without it such writes fail with PUBLIC_COLLECTION_CONFIRM_REQUIRED.",
             "type": "boolean"
           }
         },
@@ -885,7 +985,7 @@
     {
       "name": "update_collection_purpose",
       "title": "Update Design Collection Purpose",
-      "description": "Set collection purpose to brand or records.",
+      "description": "Set collection purpose to brand or records. Before writing, call get_collection_context and confirm collection.name is the collection the user means; pass its id as expectedCollectionId. The result names the collection written to (collection.name): if it is not the expected one, stop and tell the user.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -897,6 +997,16 @@
             ]
           },
           "dryRun": {
+            "type": "boolean"
+          },
+          "expectedCollectionId": {
+            "description": "Id of the collection you mean to write to, from get_collection_context (collection.id). If this connection is bound to a different collection the call fails with COLLECTION_MISMATCH and nothing is written.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmPublicCollection": {
+            "description": "Set true only after the user confirms this file belongs in a showcase or public collection, where it may be shown publicly. Without it such writes fail with PUBLIC_COLLECTION_CONFIRM_REQUIRED.",
             "type": "boolean"
           }
         },
@@ -919,7 +1029,7 @@
     {
       "name": "create_asset_version_upload",
       "title": "Create Design Asset Version Upload",
-      "description": "Start a new version of an existing asset with an upload URL. PUT the original file bytes to upload.url from any HTTP client, sending only upload.headers. The URL is valid for 15 minutes; refresh_asset_upload returns a new one. Design files must be uploaded as-is, without recompressing, downscaling, or re-exporting to fit a size limit. The version stays hidden until it is completed with complete_asset_upload, using the returned uploadId.",
+      "description": "Start a new version of an existing asset with an upload URL. PUT the original file bytes to upload.url from any HTTP client, sending only upload.headers. The URL is valid for 15 minutes; refresh_asset_upload returns a new one. Design files must be uploaded as-is, without recompressing, downscaling, or re-exporting to fit a size limit. The version stays hidden until it is completed with complete_asset_upload, using the returned uploadId. Before writing, call get_collection_context and confirm collection.name is the collection the user means; pass its id as expectedCollectionId. The result names the collection written to (collection.name): if it is not the expected one, stop and tell the user.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -959,6 +1069,16 @@
           },
           "dryRun": {
             "type": "boolean"
+          },
+          "expectedCollectionId": {
+            "description": "Id of the collection you mean to write to, from get_collection_context (collection.id). If this connection is bound to a different collection the call fails with COLLECTION_MISMATCH and nothing is written.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmPublicCollection": {
+            "description": "Set true only after the user confirms this file belongs in a showcase or public collection, where it may be shown publicly. Without it such writes fail with PUBLIC_COLLECTION_CONFIRM_REQUIRED.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -982,13 +1102,23 @@
     {
       "name": "complete_asset_upload",
       "title": "Complete Design Asset Upload",
-      "description": "Verify size and checksum, then make a pending version current.",
+      "description": "Verify size and checksum, then make a pending version current. Before writing, call get_collection_context and confirm collection.name is the collection the user means; pass its id as expectedCollectionId. The result names the collection written to (collection.name): if it is not the expected one, stop and tell the user.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "uploadId": {
             "type": "string",
             "minLength": 1
+          },
+          "expectedCollectionId": {
+            "description": "Id of the collection you mean to write to, from get_collection_context (collection.id). If this connection is bound to a different collection the call fails with COLLECTION_MISMATCH and nothing is written.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmPublicCollection": {
+            "description": "Set true only after the user confirms this file belongs in a showcase or public collection, where it may be shown publicly. Without it such writes fail with PUBLIC_COLLECTION_CONFIRM_REQUIRED.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -1010,7 +1140,7 @@
     {
       "name": "refresh_asset_upload",
       "title": "Refresh Design Asset Upload",
-      "description": "Get a fresh upload URL for a pending upload whose URL expired. The previous URL stops working. Upload the original bytes; never substitute a smaller file.",
+      "description": "Get a fresh upload URL for a pending upload whose URL expired. The previous URL stops working. Upload the original bytes; never substitute a smaller file. Before writing, call get_collection_context and confirm collection.name is the collection the user means; pass its id as expectedCollectionId. The result names the collection written to (collection.name): if it is not the expected one, stop and tell the user.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1018,6 +1148,16 @@
             "type": "string",
             "minLength": 1,
             "description": "The uploadId (or versionId) returned when the upload was created."
+          },
+          "expectedCollectionId": {
+            "description": "Id of the collection you mean to write to, from get_collection_context (collection.id). If this connection is bound to a different collection the call fails with COLLECTION_MISMATCH and nothing is written.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmPublicCollection": {
+            "description": "Set true only after the user confirms this file belongs in a showcase or public collection, where it may be shown publicly. Without it such writes fail with PUBLIC_COLLECTION_CONFIRM_REQUIRED.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -1039,7 +1179,7 @@
     {
       "name": "revert_asset_to_version",
       "title": "Revert Design Asset To Version",
-      "description": "Make an earlier version current by copying it into a new version. History is not deleted.",
+      "description": "Make an earlier version current by copying it into a new version. History is not deleted. Before writing, call get_collection_context and confirm collection.name is the collection the user means; pass its id as expectedCollectionId. The result names the collection written to (collection.name): if it is not the expected one, stop and tell the user.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1053,6 +1193,16 @@
             "maximum": 9007199254740991
           },
           "dryRun": {
+            "type": "boolean"
+          },
+          "expectedCollectionId": {
+            "description": "Id of the collection you mean to write to, from get_collection_context (collection.id). If this connection is bound to a different collection the call fails with COLLECTION_MISMATCH and nothing is written.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confirmPublicCollection": {
+            "description": "Set true only after the user confirms this file belongs in a showcase or public collection, where it may be shown publicly. Without it such writes fail with PUBLIC_COLLECTION_CONFIRM_REQUIRED.",
             "type": "boolean"
           }
         },
@@ -1139,7 +1289,7 @@
     {
       "name": "get_collection_context",
       "title": "Get Design Collection Context",
-      "description": "Return metadata-first context for the configured FreeVectorIcons design collection: strategy brief, DESIGN.md, brand documents and an asset count. Adapts instructions for brand vs records (collectionPurpose) and exposes transcription status on documents. It does not list every asset: to show or browse the assets, call list_collection_assets.",
+      "description": "Return metadata-first context for the configured FreeVectorIcons design collection: strategy brief, DESIGN.md, brand documents and an asset count. Adapts instructions for brand vs records (collectionPurpose) and exposes transcription status on documents. It does not list every asset: to show or browse the assets, call list_collection_assets. The result names the collection this connection is bound to (collection.id, collection.name, collection.visibility): call this before any write, confirm the name with the user's intent, and pass collection.id to write tools as expectedCollectionId.",
       "inputSchema": {
         "type": "object",
         "properties": {},
