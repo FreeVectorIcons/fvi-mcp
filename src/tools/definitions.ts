@@ -7,6 +7,7 @@ import {
   validateWriteContent,
 } from "../validation.js";
 import { summariseCollectionContext } from "./context-summary.js";
+import { withCollectionGuards } from "./collection-guards.js";
 import {
   ADDITIVE_WRITE_ANNOTATIONS,
   COMMUNITY_READ_ANNOTATIONS,
@@ -100,14 +101,14 @@ function withDrlMetadata(input: {
   };
 }
 
-/** Every MCP tool, in listing order. Shared by the local stdio package and the hosted endpoint. */
-export const TOOL_DEFINITIONS: readonly ToolDefinition[] = [
+/** Tool definitions before the collection guards are added. Shared by the local stdio package and the hosted endpoint. */
+const BASE_TOOL_DEFINITIONS: readonly ToolDefinition[] = [
   defineTool({
     name: "get_collection_context",
     scope: "read",
     title: "Get Design Collection Context",
     annotations: READ_ANNOTATIONS,
-    description: "Return metadata-first context for the configured FreeVectorIcons design collection: strategy brief, DESIGN.md, brand documents and an asset count. Adapts instructions for brand vs records (collectionPurpose) and exposes transcription status on documents. It does not list every asset: to show or browse the assets, call list_collection_assets.",
+    description: "Return metadata-first context for the configured FreeVectorIcons design collection: strategy brief, DESIGN.md, brand documents and an asset count. Adapts instructions for brand vs records (collectionPurpose) and exposes transcription status on documents. It does not list every asset: to show or browse the assets, call list_collection_assets. The result names the collection this connection is bound to (collection.id, collection.name, collection.visibility): call this before any write, confirm the name with the user's intent, and pass collection.id to write tools as expectedCollectionId.",
     inputSchema: {},
     handler: async ({ api }) =>
       asTextContent(summariseCollectionContext(await api.get(await api.collectionPath("/context"), "get_collection_context")) as JsonValue),
@@ -763,3 +764,6 @@ export const TOOL_DEFINITIONS: readonly ToolDefinition[] = [
     ) as JsonValue),
   }),
 ];
+
+/** Every MCP tool, in listing order. Write tools carry the collection guards (expectedCollectionId, confirmPublicCollection). */
+export const TOOL_DEFINITIONS: readonly ToolDefinition[] = BASE_TOOL_DEFINITIONS.map(withCollectionGuards);
