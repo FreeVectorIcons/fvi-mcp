@@ -113,7 +113,7 @@ jobs:
       (needs.publish.result == 'success' ||
        (needs.publish.result == 'skipped' && inputs.registry_only))
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     environment: npm-publish
     permissions:
       contents: read
@@ -151,9 +151,9 @@ jobs:
           fi
           [ "${fail}" = 0 ] || exit 1
           # The registry validates that the npm package exists and carries mcpName.
-          # npm may take a few minutes to make a just-published version queryable.
+          # npm may take several minutes to make a just-published version queryable.
           NPM_MCP_NAME=""
-          attempts=12
+          attempts=40
           interval=15
           for attempt in $(seq 1 "${attempts}"); do
             NPM_MCP_NAME="$(npm view "${PKG_NAME}@${PKG_VERSION}" mcpName 2>/dev/null || true)"
